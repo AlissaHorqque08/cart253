@@ -8,15 +8,31 @@
 
 "use strict";
 
+// Battle Box
 let rectX = 40;
 let rectY = 360;
 let rectWidth = 820;
 let rectHeight = 200;
+
+let heart = {
+    image: undefined
+};
+
+async function preload(){
+    heart.image = await loadImage("assets/images/utdrheart.png")
+}
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
     createCanvas(900,700);
+
+    await preload();
+    
+    imageMode(CENTER);
+
+
     noCursor();
 
 }
@@ -29,6 +45,11 @@ function draw() {
     background(0,0,0);
 
     drawBattleBox();
+    drawFightBox();
+
+    heart.image.resize(40,40);
+    image(heart.image, mouseX, mouseY);
+    
 
 }
 
@@ -40,6 +61,12 @@ function drawBattleBox(){
     stroke('white')
     fill(0,0,0);
     rect(rectX,rectY,rectWidth,rectHeight);
+}
+
+// Create the options for battle
+
+function drawFightBox(){
+    push()    
 }
 
 
