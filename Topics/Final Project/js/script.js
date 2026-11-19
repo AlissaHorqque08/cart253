@@ -14,6 +14,8 @@ let rectY = 360;
 let rectWidth = 820;
 let rectHeight = 200;
 
+
+// heart cursor
 let heart = {
     image: undefined
 };
@@ -47,17 +49,16 @@ function draw() {
     drawBattleBox();
     drawFightBox();
 
-    heart.image.resize(40,40);
+    heart.image.resize(35,35);
     image(heart.image, mouseX, mouseY);
     
 
 }
 
 // Create the battle design
-
 function drawBattleBox(){
     push();
-    strokeWeight(5);
+    strokeWeight(7);
     stroke('white')
     fill(0,0,0);
     rect(rectX,rectY,rectWidth,rectHeight);

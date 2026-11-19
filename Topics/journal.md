@@ -46,3 +46,9 @@ Now, the second prototype is what REALLY ticked me off about this week's project
 I then proceeded to interact with the image copy data for the third project. That one was surprisingly small and easy code, and the image would load. Oh my days, the image would load. I tried copying the code from that image to the second prototype and NOTHING. I was lost, I was confused, I was frustrated. So eventually, I just gave up.
 
 Now would this mean I given up entirely on making a visual novel in javascript? No. But with my current knowledge, it wouldn't be smart to go on with something that just wasn't clicking. I remade the whole project into a simple speech with the main character of my visual novel, and again the image wouldn't load. With a lot more tweaking, I got it working. It was just a simple async error. I'm not proud of giving up on my second prototype, but it doesn't mean i'll stop trying later. It's just a not now moment.
+
+**ＮＯＶＥＭＢＥＲ 19 // REFLECTIVE JOURNAL:** This week I began my final project. I already had a clear vision of what I wanted to do. A rendition of a boss battle in Undertale, except I'm designing my own attacks, my own dialogue, and my own boss.
+
+I already know what kind of boss I'm going to do, an original character mine I designed a couple years back who is still relevant in my stories today. A pure evil villain with no other intention than destruction, I thought that would be the perfect option, the only way of winning the game is either by beating her and/or submitting to her demands.
+
+I already designed the battle box, establishing the variables and implement the main visual which is the heart. Although it is not set in stone about the character, I hope to fully implement the game UI first before moving forward with the events triggered.
