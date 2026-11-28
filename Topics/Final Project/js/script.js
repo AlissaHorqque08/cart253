@@ -20,20 +20,25 @@ let rectY = 435;
 let rectWidth = 850;
 let rectHeight = 200;
 
-// heart cursor
-let heart = {
-    image: undefined
-};
 
 // Player!
 let player = {
-    x: 110,
+    x: 40,
     y: 720,
-    image:heart
-}
+    image:undefined
+};
 
-let playerstate = 'buttons'
+// PLAYER CHOOSING THE BUTTON
+let playerstate = 'buttons';
 
+let selectedButton = 0;
+
+let buttonPositions = [
+    {x: 40, y:720},//FIGHT
+    {x: 270, y: 720},
+    {x: 490, y: 720},
+    {x: 710, y:720}
+];
 
 
 // Battle Options - NON HIGHLIGHTED
@@ -61,7 +66,7 @@ let health = 48;
 
 async function preload(){
     // HEART
-    heart.image = await loadImage("assets/images/utdrheart.png");
+    player.image = await loadImage("assets/images/utdrheart.png");
 
     // Buttons
     fight.image = await loadImage("assets/images/fightbutton.png");
@@ -90,6 +95,9 @@ async function setup() {
 
 
     noCursor();
+
+    // HEART
+    player.image.resize(35,35);
     
 
 }
@@ -109,9 +117,7 @@ function draw() {
         Battle();
     }
 
-    
-    // HEART
-    heart.image.resize(35,35);
+
 }
 
 function Entry(){
@@ -183,16 +189,16 @@ function Battle(){
     // NAME
     drawName();
 
-    // PLAYER
+    //PLAYER
     drawPlayer();
 
+
 }
 
+//PLAYERR
 function drawPlayer(){
-    push();
-    image(player.image, player.x, player.y);
-    pop();
-}
+    image(player.image,player.x,player.y)
+};
 
 
 // Create the battle design
@@ -215,7 +221,7 @@ function drawFightButton(){
 }
 
 function drawActButton(){
-    image(act.image,340,720,190,70)
+    image(act.image,335,720,190,70)
 }
 
 function drawItemButton(){
@@ -320,5 +326,23 @@ function keyPressed(event) {
     else if (event.key === ENTER) {
       state = `Battle`;
     }
+  }
+
+  else if (state === 'Battle'){
+    if (event.key === RIGHT_ARROW){
+        selectedButton++;
+        if (selectedButton > 3){
+            selectedButton = 0;
+        }
+    }
+    else if (event.key === LEFT_ARROW){
+        selectedButton--;
+        if (selectedButton<0){
+            selectedButton = 3;
+        }
+    }
+
+    player.x = buttonPositions[selectedButton].x;
+    player.y = buttonPositions[selectedButton].y;
   }
 }
