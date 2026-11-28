@@ -34,25 +34,30 @@ let playerstate = 'buttons';
 let selectedButton = 0;
 
 let buttonPositions = [
-    {x: 40, y:720},//FIGHT
-    {x: 270, y: 720},
-    {x: 490, y: 720},
-    {x: 710, y:720}
+    {x: 40, y:720, w: 190, h: 70},//FIGHT
+    {x: 270, y: 720, w: 190, h: 70},
+    {x: 490, y: 720, w: 190, h: 69.3},
+    {x: 710, y:720, w: 190, h: 69.3}
 ];
 
 
 // Battle Options - NON HIGHLIGHTED
 let fight = {
-    image: undefined
+    image: undefined,
+    highlight: undefined
+    
 };
 let act = {
-    image: undefined
+    image: undefined,
+    highlight: undefined
 };
 let item = {
-    image: undefined
+    image: undefined,
+    highlight: undefined
 };
 let mercy = {
-    image: undefined
+    image: undefined,
+    highlight: undefined
 };
 
 let kali;
@@ -73,6 +78,12 @@ async function preload(){
     act.image = await loadImage("assets/images/actbutton.png");
     item.image = await loadImage("assets/images/itembutton.png");
     mercy.image = await loadImage("assets/images/mercybutton.png");
+
+    //Highlighted buttons
+    fight.highlight = await loadImage("assets/images/fightbuttonhighlighted.png")
+    act.highlight = await loadImage("assets/images/actbuttonhighlighted.png")
+    item.highlight = await loadImage("assets/images/itembuttonhighlighted.png")
+    mercy.highlight = await loadImage("assets/images/mercybuttonhighlighted.png")
 
     //FONT
     undertaleFont = await loadFont('assets/DeterminationSansWebRegular.ttf');
@@ -179,7 +190,6 @@ function Battle(){
     drawItemButton();
     drawMercyButton();
 
-    
     //GUI
     drawLV();
     drawHP();
@@ -217,19 +227,39 @@ function drawKali(){
 
 // Create the options for battle
 function drawFightButton(){
-    image(fight.image,110,720,190,70)
+    if (isOverlapping(player, buttonPositions[0])){
+        image(fight.highlight,110,720,190,70);
+    }
+    else {
+        image(fight.image,110,720,190,70)
+    }
 }
 
 function drawActButton(){
-    image(act.image,335,720,190,70)
+    if (isOverlapping(player, buttonPositions[1])){
+        image(act.highlight,335,720,190,70);
+    }
+    else {
+        image(act.image,335,720,190,70)
+    }
 }
 
 function drawItemButton(){
-    image(item.image,560,720,190,69.3)
+    if (isOverlapping(player, buttonPositions[2])){
+        image(item.highlight,560,720,190,69.3);
+    }
+    else {
+        image(item.image,560,720,190,69.3)
+    }
 }
 
 function drawMercyButton(){
+    if (isOverlapping(player, buttonPositions[3])){
+        image(mercy.highlight,780,720,190,69.3);
+    }
+    else {
     image(mercy.image,780,720,190,69.3)
+    }
 }
 
 //NAME ENTER
@@ -299,6 +329,15 @@ function drawHPBARNUMBER(){
 
 
 //Create the key press function to change between options
+
+function isOverlapping(player,button){
+    const overlap = 
+        player.x + 35/2 > button.x - button.w / 2 &&
+        player.x - 35/2 < button.x + button.w / 2 &&
+        player.y + 35/2 > button.y - button.h / 2 &&
+        player.y - 35/2 < button.y + button.h / 2;
+    return overlap;
+}
 
 // Name Typing function
 
