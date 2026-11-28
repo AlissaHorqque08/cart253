@@ -20,8 +20,39 @@ let heart = {
     image: undefined
 };
 
+// Battle Options - NON HIGHLIGHTED
+let fight = {
+    image: undefined
+};
+let act = {
+    image: undefined
+};
+let item = {
+    image: undefined
+};
+let mercy = {
+    image: undefined
+};
+
+
+// TEXT FONT
+let undertaleFont;
+
+
+
 async function preload(){
-    heart.image = await loadImage("assets/images/utdrheart.png")
+    // HEART
+    heart.image = await loadImage("assets/images/utdrheart.png");
+
+    // Buttons
+    fight.image = await loadImage("assets/images/fightbutton.png");
+    act.image = await loadImage("assets/images/actbutton.png");
+    item.image = await loadImage("assets/images/itembutton.png");
+    mercy.image = await loadImage("assets/images/mercybutton.png");
+
+    //FONT
+    undertaleFont = await loadFont('assets/DeterminationSansWebRegular.ttf');
+
 }
 
 /**
@@ -46,9 +77,13 @@ async function setup() {
 function draw() {
     background(0,0,0);
 
+    // BATTLE BOX
     drawBattleBox();
-    drawFightBox();
-
+    drawFightButton();
+    drawLV();
+    drawHP();
+    drawHEALTHBAR();
+    // HEART
     heart.image.resize(35,35);
     image(heart.image, mouseX, mouseY);
     
@@ -65,10 +100,43 @@ function drawBattleBox(){
 }
 
 // Create the options for battle
-
-function drawFightBox(){
-    push()    
+function drawFightButton(){
+    image(fight.image,130,640,190,70)
 }
 
+
+//TEXT IMPLEMENTED IN GAME - HP, LV, HEALTHBAR
+function drawLV(){
+    push();
+    textFont(undertaleFont);
+    fill(255,255,255);
+    textSize(40);
+    strokeWeight(1);
+    textAlign(CENTER,CENTER);
+    text('LV 8', 240,584);
+    pop();
+
+}
+
+function drawHP(){
+    push();
+    textFont(undertaleFont);
+    fill(255,255,255);
+    textSize(35);
+    strokeWeight(1);
+    textAlign(CENTER,CENTER);
+    text('HP', 340,584);
+    pop();
+
+}
+
+// HEALTH would be 48
+function drawHEALTHBAR(){
+    push();
+    noStroke();
+    fill(255,36,0);
+    rect(370,570,100,30);
+    pop();
+}
 
 //Create the key press function to change between options
