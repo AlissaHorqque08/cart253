@@ -35,13 +35,17 @@ let selectedButton = 0;
 
 let buttonPositions = [
     {x: 40, y:720, w: 190, h: 70},//FIGHT
-    {x: 270, y: 720, w: 190, h: 70},
-    {x: 490, y: 720, w: 190, h: 69.3},
-    {x: 710, y:720, w: 190, h: 69.3}
+    {x: 270, y: 720, w: 190, h: 70},//ACT
+    {x: 490, y: 720, w: 190, h: 69.3},//ITEM
+    {x: 710, y:720, w: 190, h: 69.3}//MERCY
 ];
 
+let menubuttonPositions = [
+    {x: 80, y: 482}
+]
 
-// Battle Options - NON HIGHLIGHTED
+
+// Battle Options
 let fight = {
     image: undefined,
     highlight: undefined
@@ -60,7 +64,30 @@ let mercy = {
     highlight: undefined
 };
 
+//INSIDE BATTLE OPTIONS
+let options = "";
+
+let fightoption = false;
+let actoption = false;
+let itemoption = false;
+let mercyoption = false;
+
+// FIGHTING 
+let fighting;
+
+// MERCY
+let mercychoice = 0;
+let mercydialogue = false;
+
+//ACT
+let actchoice = 0;
+let actdialogue = false;
+
+//KALI
 let kali;
+
+let kaliMAXHP = 5000;
+let kaliHP = 5000;
 
 // TEXT FONT
 let undertaleFont;
@@ -68,6 +95,29 @@ let undertaleFont;
 // Healthbar Number
 let health = 48;
 
+//TEXT
+
+//MENU SPEECH
+let menu_speech = [
+    "* You should feel scared",
+    "* Shaking in your boots",
+    "* Gotta lock in!"
+]
+
+// Dialogue to be displayed
+let menuIndex = 0;
+
+let currentCharacter = 0;
+// Typing speed
+let typingSpeed = 0.3
+
+// BATTLE MENU
+let battleMenu = 'Dialogue';
+
+//FIGHT SCREEN
+let fightscreen = {
+    image: undefined
+}
 
 async function preload(){
     // HEART
@@ -91,6 +141,9 @@ async function preload(){
     //KALI POSES
     
     kali = await loadImage("assets/images/kali.gif");
+
+    //FIGHTOPTION
+    fighting = await loadImage("assets/images/attackmenu.png")
 
 }
 
@@ -127,7 +180,6 @@ function draw() {
     else if (state === 'Battle'){
         Battle();
     }
-
 
 }
 
@@ -199,10 +251,184 @@ function Battle(){
     // NAME
     drawName();
 
+    // BATTLE MENU
+    displayBattleMenu();
+
+    //OPTIONS
+    displayFightoption();
+    displayActoption();
+    // displayItemoption();
+    displayMercyoption();
+
     //PLAYER
     drawPlayer();
+}
 
 
+function displayBattleMenu(){
+
+    if (fightoption){
+        return;
+    }
+    if (actoption){
+        return;
+    }
+    if (itemoption){
+        return;
+    }
+    if (mercyoption){
+        return;
+    }
+
+
+    if (battleMenu === 'Dialogue'){
+        displayMidDialog();
+    }
+    else if (battleMenu === 'Fight'){
+        displayFightMenu();
+    }
+    else if (battleMenu === 'Act'){
+        displayActMenu();
+    }
+    else if (battleMenu === 'Item'){
+        displayItemMenu();
+    }
+    else if (battleMenu === 'Mercy'){
+        displayMercyMenu();
+    }
+}
+// OPTION SCREENS
+function displayFightoption(){
+    if (fightoption){
+        push();
+        image(fighting,450,530,830,180);
+        pop();
+    }
+}
+
+function displayActoption(){
+    if (actoption){
+        push();
+        textSize(50);
+        textFont(undertaleFont);
+        fill(255,255,255);
+
+        if (!actdialogue){
+            text("* Check", 125, 495);
+        }
+        else {
+            if (actchoice === 0){
+                text ("* KALI - ATK 26 DEF 12", 60, 495)
+                text ("* A wolf in sheep's clothing.", 60, 540)
+            }
+        }
+        pop();
+    }
+}
+
+function displayMercyoption(){
+    if (mercyoption){
+        push();
+        textFont(undertaleFont);
+        textSize(50);
+        fill(255,255,255);
+
+        if (!mercydialogue){
+            text("* Spare",125,495);
+            text("* Flee", 125, 555);
+
+            if (mercychoice === 0){
+                player.x = 80;
+                player.y = 482;
+            }
+            else if (mercychoice === 1){
+                player.x = 80;
+                player.y = 540;
+            }
+
+        }
+        else {
+            if (mercychoice === 0){
+                text("* Useless.", 60, 495);
+            }
+            else if (mercychoice === 1){
+                text("* Weak.", 60, 495)
+            }
+        }
+        pop();
+    }
+}
+
+
+function displayMidDialog(){
+    let currentString = menu_speech[menuIndex]
+
+    // MID MENU DIALOGUE
+    push();
+    fill(255,255,255);
+    textFont(undertaleFont);
+    textSize(45);
+    text(currentString.substring(0,currentCharacter), 55, 495)
+    pop();
+    //type writer effect
+    if (currentCharacter < currentString.length){
+        currentCharacter += typingSpeed;
+    }
+}
+// TARGET SCREEN
+function displayFightMenu(){
+    // kali
+    push();
+    fill(255,255,255);
+    textFont(undertaleFont);
+    textSize(50);
+    text(options, 125, 495)
+    pop();
+
+    // healthbar variables
+    let healthbarX = 275;
+    let healthbarY = 469;
+    let healthbarWidth = 120;
+    let healthbarHeight = 25;
+
+    push();
+    noStroke();
+    fill(255,36,0);
+    rect(healthbarX,healthbarY,healthbarWidth,healthbarHeight);
+    pop();
+
+    push();
+    noStroke();
+    fill(57,255,20);
+    rect(healthbarX,healthbarY,healthbarWidth,healthbarHeight)
+    pop();
+}
+
+function displayActMenu(){
+    push();
+    fill(255,255,255);
+    textFont(undertaleFont);
+    textSize(50);
+    text(options, 125, 495)
+    pop();
+}
+
+function displayItemMenu(){
+    push();
+    fill(255,255,255);
+    textFont(undertaleFont);
+    textSize(50);
+    text(options, 125, 495)
+    pop();
+}
+
+function displayMercyMenu(){
+    push();
+    fill(255,255,255);
+    textFont(undertaleFont);
+    textSize(50);
+    text(options, 125, 495)
+    pop();
 }
 
 //PLAYERR
@@ -221,6 +447,8 @@ function drawBattleBox(){
     pop();
 }
 
+
+// KALI
 function drawKali(){
     image(kali,440,220,280,440);
 }
@@ -352,11 +580,12 @@ function keyTyped() {
   }
 }
 
-/**
-If the user presses backspace in entry mode, delete one character
-If the user presses enter in the entry mode, create the tag
-*/
+
+
+// MENUS.
+
 function keyPressed(event) {
+    // ENTRY SCREEN 
   if (state === `Entry`) {
     if (event.key === BACKSPACE) {
       // This is a way to remove the last character in a string!
@@ -366,22 +595,103 @@ function keyPressed(event) {
       state = `Battle`;
     }
   }
-
+  
+  // BATTLE SCREEN
   else if (state === 'Battle'){
-    if (event.key === RIGHT_ARROW){
-        selectedButton++;
-        if (selectedButton > 3){
-            selectedButton = 0;
+        if (mercyoption){
+            if (!mercydialogue){
+                if (event.key === UP_ARROW){
+                    mercychoice = 0;
+                }
+                else if (event.key === DOWN_ARROW){
+                    mercychoice = 1;
+                }
+                else if (event.key === ENTER){
+                    mercydialogue = true;
+                }
+            }
         }
-    }
-    else if (event.key === LEFT_ARROW){
-        selectedButton--;
-        if (selectedButton<0){
-            selectedButton = 3;
+
+        if (actoption){
+            if (event.key === ENTER){
+                actdialogue = true
+            }
+        }
+    if (event.key === ENTER){
+
+        if (battleMenu === 'Dialogue'){
+            if (selectedButton === 0){
+                battleMenu = 'Fight';
+            }
+            else if (selectedButton === 1){
+                battleMenu = 'Act';
+                
+                actchoice = 0;
+                actdialogue = false;
+            }
+            // else if (selectedButton === 2){
+            //     battleMenu = 'Item';
+
+            // }
+            else if (selectedButton === 3){
+                battleMenu = 'Mercy';
+                
+                mercychoice = 0;
+                mercydialogue = false;
+
+            }
+            
+            options = "* Kali"
+
+            player.x = menubuttonPositions[0].x;
+            player.y = menubuttonPositions[0].y;
+        }
+        else if (battleMenu === 'Fight'){
+            fightoption = true;
+        }
+        else if (battleMenu === 'Act'){
+            actoption = true;
+        }
+        else if (battleMenu === 'Item'){
+            itemoption = true;
+        }
+        else if (battleMenu === 'Mercy'){
+            mercyoption = true;
         }
     }
 
-    player.x = buttonPositions[selectedButton].x;
-    player.y = buttonPositions[selectedButton].y;
-  }
+    else if (battleMenu === 'Dialogue'){
+        if (event.key === RIGHT_ARROW){
+            selectedButton++;
+            if (selectedButton > 3){
+                selectedButton = 0;
+            }
+        }
+        else if (event.key === LEFT_ARROW){
+            selectedButton--;
+            if (selectedButton<0){
+                selectedButton = 3;
+            }
+        
+        }
+        player.x = buttonPositions[selectedButton].x;
+        player.y = buttonPositions[selectedButton].y;
+        }
+        
+        if (event.key === ESCAPE){
+            battleMenu = 'Dialogue';
+
+            fightoption = false;
+            actoption = false;
+            itemoption = false;
+            mercyoption = false;
+
+            mercydialogue = false;
+            mercyoption = 0;
+            
+            player.x = buttonPositions[selectedButton].x;
+            player.y = buttonPositions[selectedButton].y;
+        }
+
+    }
 }
