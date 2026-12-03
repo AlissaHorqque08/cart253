@@ -25,12 +25,14 @@ let rectHeight = 200;
 let player = {
     x: 40,
     y: 720,
-    image:undefined
+    image:undefined,
+    visible:true
 };
 
 // PLAYER CHOOSING THE BUTTON
 let playerstate = 'buttons';
 
+//BUTTON POSITION
 let selectedButton = 0;
 
 let buttonPositions = [
@@ -103,13 +105,30 @@ let menu_speech = [
     "* Shaking in your boots",
     "* Gotta lock in!"
 ]
-
 // Dialogue to be displayed
 let menuIndex = 0;
 
+let mercy_speech = [
+    "* Pathetic",
+    "* Useless",
+    "* Should've ran while you had the chance",
+    "* Weak",
+    "* You can't even leave a scratch",
+    "* What? We're just having fun.",
+    "* I love to see you bleed",
+    "* I'm not letting you run away this time",
+    "* We're just getting started.",
+    "* You're nothing."
+]
+
+let mercyIndex = 0;
+
 let currentCharacter = 0;
+let mercyCharacter = 0;
 // Typing speed
 let typingSpeed = 0.3
+
+
 
 // BATTLE MENU
 let battleMenu = 'Dialogue';
@@ -229,7 +248,7 @@ function Entry(){
 // BATTLE SCREEN
 function Battle(){
     background(0,0,0);
-    
+
     //KALI
     drawKali();
     
@@ -263,7 +282,6 @@ function Battle(){
     //PLAYER
     drawPlayer();
 }
-
 
 function displayBattleMenu(){
 
@@ -301,6 +319,7 @@ function displayBattleMenu(){
 function displayFightoption(){
     if (fightoption){
         push();
+        player.visible = false
         image(fighting,450,530,830,180);
         pop();
     }
@@ -318,6 +337,7 @@ function displayActoption(){
         }
         else {
             if (actchoice === 0){
+                player.visible = false
                 text ("* KALI - ATK 26 DEF 12", 60, 495)
                 text ("* A wolf in sheep's clothing.", 60, 540)
             }
@@ -326,12 +346,14 @@ function displayActoption(){
     }
 }
 
-function displayMercyoption(){
+function displayMercyoption(){    
+
     if (mercyoption){
         push();
         textFont(undertaleFont);
         textSize(50);
         fill(255,255,255);
+        
 
         if (!mercydialogue){
             text("* Spare",125,495);
@@ -347,12 +369,31 @@ function displayMercyoption(){
             }
 
         }
+        
         else {
+            player.visible = false
             if (mercychoice === 0){
-                text("* Useless.", 60, 495);
+                let currentStringMercy = mercy_speech[mercyIndex]
+
+                text(currentStringMercy.substring(0,mercyCharacter), 55, 495);
+
+                //type writer effect
+                if (mercyCharacter < currentStringMercy.length){
+                    mercyCharacter += typingSpeed;
+                }
             }
             else if (mercychoice === 1){
-                text("* Weak.", 60, 495)
+                player.visible = false
+                if (mercychoice === 0){
+                    let currentStringMercy = mercy_speech[mercyIndex]
+
+                    text(currentStringMercy.substring(0,mercyCharacter), 55, 495);
+
+                    //type writer effect
+                    if (mercyCharacter < currentStringMercy.length){
+                        mercyCharacter += typingSpeed;
+                    }
+                }
             }
         }
         pop();
@@ -361,17 +402,17 @@ function displayMercyoption(){
 
 
 function displayMidDialog(){
-    let currentString = menu_speech[menuIndex]
+    let currentStringMidDialog = menu_speech[menuIndex]
 
     // MID MENU DIALOGUE
     push();
     fill(255,255,255);
     textFont(undertaleFont);
     textSize(45);
-    text(currentString.substring(0,currentCharacter), 55, 495)
+    text(currentStringMidDialog.substring(0,currentCharacter), 55, 495)
     pop();
     //type writer effect
-    if (currentCharacter < currentString.length){
+    if (currentCharacter < currentStringMidDialog.length){
         currentCharacter += typingSpeed;
     }
 }
@@ -433,7 +474,9 @@ function displayMercyMenu(){
 
 //PLAYERR
 function drawPlayer(){
+    if (player.visible){
     image(player.image,player.x,player.y)
+    }
 };
 
 
@@ -450,7 +493,7 @@ function drawBattleBox(){
 
 // KALI
 function drawKali(){
-    image(kali,440,220,280,440);
+    image(kali,440,243,260,390);
 }
 
 // Create the options for battle
@@ -459,6 +502,7 @@ function drawFightButton(){
         image(fight.highlight,110,720,190,70);
     }
     else {
+
         image(fight.image,110,720,190,70)
     }
 }
@@ -569,9 +613,7 @@ function isOverlapping(player,button){
 
 // Name Typing function
 
-/**
-If the user types a key in entry mode, add it to their name
-*/
+
 function keyTyped() {
   if (state === `Entry`) {
         if (key.length === 1 && name.length < 8){
@@ -637,6 +679,7 @@ function keyPressed(event) {
                 battleMenu = 'Mercy';
                 
                 mercychoice = 0;
+                mercyCharacter = 0;
                 mercydialogue = false;
 
             }
@@ -648,6 +691,7 @@ function keyPressed(event) {
         }
         else if (battleMenu === 'Fight'){
             fightoption = true;
+
         }
         else if (battleMenu === 'Act'){
             actoption = true;
@@ -681,6 +725,7 @@ function keyPressed(event) {
         if (event.key === ESCAPE){
             battleMenu = 'Dialogue';
 
+            player.visible = true;
             fightoption = false;
             actoption = false;
             itemoption = false;
