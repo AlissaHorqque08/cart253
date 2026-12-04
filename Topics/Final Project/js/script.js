@@ -20,6 +20,13 @@ let rectY = 435;
 let rectWidth = 850;
 let rectHeight = 200;
 
+// Attack Box
+let ATKrectX = 220;
+let ATKrectY = 405;
+let ATKrectWidth = 450;
+let ATKrectHeight = 230;
+
+let battlePhase = 'Menu';
 
 // Player!
 let player = {
@@ -251,36 +258,72 @@ function Battle(){
 
     //KALI
     drawKali();
-    
-    // BATTLE BOX
-    drawBattleBox();
-    
-    //BUTTONS
-    drawFightButton();
-    drawActButton();
-    drawItemButton();
-    drawMercyButton();
+    if (battlePhase === 'Menu'){
+        // BATTLE BOX
+        drawBattleBox();
+        
+        //BUTTONS
+        drawFightButton();
+        drawActButton();
+        drawItemButton();
+        drawMercyButton();
 
-    //GUI
-    drawLV();
-    drawHP();
-    drawHEALTHBAR();
-    drawHPBARNUMBER();
+        //GUI
+        drawLV();
+        drawHP();
+        drawHEALTHBAR();
+        drawHPBARNUMBER();
 
-    // NAME
-    drawName();
+        // NAME
+        drawName();
 
-    // BATTLE MENU
-    displayBattleMenu();
+        // BATTLE MENU
+        displayBattleMenu();
 
-    //OPTIONS
-    displayFightoption();
-    displayActoption();
-    // displayItemoption();
-    displayMercyoption();
+        //OPTIONS
+        displayFightoption();
+        displayActoption();
+        // displayItemoption();
+        displayMercyoption();
 
-    //PLAYER
-    drawPlayer();
+        //PLAYER
+        drawPlayer();   
+    }
+
+    else if (battlePhase === 'Attack'){
+        drawBattleBox();
+        
+        drawFightButton();
+        drawActButton();
+        drawItemButton();
+        drawMercyButton();
+
+        drawLV();
+        drawHP();
+        drawHEALTHBAR();
+        drawHPBARNUMBER();
+        drawName();
+        drawPlayer();
+
+        kaliAttack();
+    }
+}
+
+function preKaliAttack(){
+    battlePhase = 'Attack';
+
+    fightoption = false;
+    actoption = false;
+    itemoption = false;
+    mercyoption = false;
+
+    mercydialogue = false;
+    actdialogue = false;
+
+    player.visible = true;
+    player.x = 430;
+    player.y = 490;
+
 }
 
 function displayBattleMenu(){
@@ -323,6 +366,10 @@ function displayFightoption(){
         image(fighting,450,530,830,180);
         pop();
     }
+}
+
+function kaliAttack(){
+
 }
 
 function displayActoption(){
@@ -482,18 +529,35 @@ function drawPlayer(){
 
 // Create the battle design
 function drawBattleBox(){
-    push();
-    strokeWeight(7);
-    stroke('white')
-    fill(0,0,0);
-    rect(rectX,rectY,rectWidth,rectHeight);
-    pop();
+    if (battlePhase === 'Menu'){
+        push();
+        strokeWeight(7);
+        stroke('white')
+        fill(0,0,0);
+        rect(rectX,rectY,rectWidth,rectHeight);
+        pop();
+    }
+    else if (battlePhase === 'Attack'){
+        push();
+        strokeWeight(7);
+        stroke('white')
+        fill(0,0,0);
+        rect(ATKrectX,ATKrectY,ATKrectWidth,ATKrectHeight);
+        pop();
+    }
 }
+
 
 
 // KALI
 function drawKali(){
-    image(kali,440,243,260,390);
+    if (battlePhase === 'Menu'){
+        image(kali,440,243,260,390);
+    }
+    if (battlePhase === 'Attack'){
+        image(kali,440,223,260,390);
+
+    }
 }
 
 // Create the options for battle
@@ -659,6 +723,11 @@ function keyPressed(event) {
                 actdialogue = true
             }
         }
+
+    if (battlePhase === 'Menu' && mercydialogue && mercychoice && event.key === ENTER){
+        preKaliAttack();
+    }
+
     if (event.key === ENTER){
 
         if (battleMenu === 'Dialogue'){

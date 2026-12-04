@@ -52,3 +52,11 @@ Now would this mean I given up entirely on making a visual novel in javascript? 
 I already know what kind of boss I'm going to do, an original character mine I designed a couple years back who is still relevant in my stories today. A pure evil villain with no other intention than destruction, I thought that would be the perfect option, the only way of winning the game is either by beating her and/or submitting to her demands.
 
 I already designed the battle box, establishing the variables and implement the main visual which is the heart. Although it is not set in stone about the character, I hope to fully implement the game UI first before moving forward with the events triggered.
+
+**ＮＯＶＥＭＢＥＲ 26 // REFLECTIVE JOURNAL P.2:** During this phase I was focusing more on the art side for this project. I found that art seemed to be the thing that ties this project all together and makes it personal to me. It took me two days to finish the main sprite. 
+
+There was much more art assets that I wanted to focus on, but I have to realized my limits. I could realistically make one more animation in due time, but we'll have to see. Next week I hope to get started the attacks and finish up the GUI
+
+**ＤＥＣＥＭＢＥＲ 3 // REFLECTIVE JOURNAL P.3:** This week I finally finished GUI! Kali was in place, and the buttons now highlighted. It looks incredible to me, and it makes me so proud to see how far I've come. 
+
+My goal this week is make attacks relateed to Kali. I am worried that I wont be able to be more make the game looked like what I originally wanted. A wanted a major fight but with my timeframe, I might have to scrap it for something easier.
