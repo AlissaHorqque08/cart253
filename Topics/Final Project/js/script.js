@@ -117,6 +117,7 @@ let undertaleFont;
 
 // Healthbar Number
 let health = 48;
+let maxHealth = 48;
 
 //TEXT
 
@@ -194,6 +195,9 @@ let spawningObstacles = false;
 let attackDuration = 8000;
 let attackStartTime = 0;
 let attackTimeLeft = 0;
+
+// ATTACK PHASE
+let currentAttackphase = 1;
 
 
 
@@ -373,7 +377,15 @@ function Battle(){
         updatePlayerHitbox();
         drawPlayer();
 
-        kaliAttack();
+        if (currentAttack === 1){
+            kaliAttack();
+        }
+        else if (currentAttack === 2){
+            kaliAttackTwo();
+        }
+        else if (currentAttack === 3){
+            kaliAttackThree();
+        }
     }
 }
 
@@ -418,10 +430,20 @@ function kaliAnimationEnded(){
 function preKaliAttack(){
     battlePhase = 'Attack';
 
+    currentAttack - floor(random(1,3));
+
     attackStartTime = millis();
 
-    spawningObstacles = true;
-    setTimeout(addObstacles, obstaclesDelay);
+
+    if (currentAttack === 1){
+        obstaclesDelay = maximumObstaclesDelay;
+        spawningObstacles = true;
+        setTimeout(addObstacles, obstaclesDelay);
+    }
+    else {
+        spawningObstacles = false;
+    }
+
 
     fightoption = false;
     fightoptionhit = false;
@@ -579,7 +601,7 @@ function kaliAttack(){
         drawObstacle(obstacle);
 
         if (checkObstacleCollision(obstacle)){
-            health -= 4;
+            health = max(0, health - 4);
 
             obstacle.hit = true
         }
@@ -600,6 +622,15 @@ function drawObstacle(obstacle){
     ellipse(obstacle.x,obstacle.y,obstacle.size);
     pop();
 }
+
+function kaliAttackTwo(){
+
+}
+
+function kaliAttackThree(){
+
+}
+
 
 function displayActoption(){
     if (actoption){
@@ -897,13 +928,16 @@ function drawHP(){
 function drawHEALTHBAR(){
     push();
     noStroke();
+    let generalbarwidth = 100;
+    let currenhealthhwidth = (health/maxHealth) * generalbarwidth;
+
     // RED HEALTH (Current health)
     fill(255,36,0);
-    rect(370,645,100,30);
+    rect(370,645,generalbarwidth,30);
 
     // YELLOW HEALTH! (Max health)
     fill(255,255,0);
-    rect(370,645,100,30);
+    rect(370,645,currenhealthhwidth,30);
 
     pop();
 }
