@@ -152,3 +152,10 @@
 [View Online!](https://alissahorqque08.github.io/cart253/Topics/ranting/)
 
 [View Code!](https://github.com/AlissaHorqque08/cart253/blob/main/Topics/ranting/js/script.js)
+
+# FINAL PROJECT !!
+![KaliIMG](./Topics/Final%20Project/assets/images/kalipicture.png)
+
+[View Online!](https://alissahorqque08.github.io/cart253/Topics/Final%20Project/)
+
+[View Code!](https://github.com/AlissaHorqque08/cart253/blob/main/Topics/Final%20Project/js/script.js)

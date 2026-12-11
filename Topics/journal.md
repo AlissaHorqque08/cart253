@@ -60,3 +60,16 @@ There was much more art assets that I wanted to focus on, but I have to realized
 **ＤＥＣＥＭＢＥＲ 3 // REFLECTIVE JOURNAL P.3:** This week I finally finished GUI! Kali was in place, and the buttons now highlighted. It looks incredible to me, and it makes me so proud to see how far I've come. 
 
 My goal this week is make attacks relateed to Kali. I am worried that I wont be able to be more make the game looked like what I originally wanted. A wanted a major fight but with my timeframe, I might have to scrap it for something easier.
+
+**ＤＥＣＥＭＢＥＲ 10 // REFLECTIVE JOURNAL P.4 (FINAL):**
+We have finally reached the final week! Here are my thoughts on my final project.
+
+I definitely didn't treat this project right as much as I wanted to. It required a lot of video watching, help from my sister, my peers, and a lot of cramming and attemped debugging.
+
+Majority of my time was designed into just fixing the GUI and the states. What I expected would take the most time was the attacks, which surprisingly were quite easy to fix.
+
+I wish I could spend more time on this project, but alongside my other project I don't see that being realistic. But this project regardless holds a special place in my heart. Through hate, sweat, and tears, I finally finished it and got a result I somewhat wanted.
+
+Admittedly my original goals were way too far out of reach and I'm glad I still went out of my comfort zone while still maintaining something that wasn't too out of proportion for me.
+
+Overrall this project sums up my class experience. Hardship, companionship and yet rewarding all at the same time. This class was an amazing experience, and I'm excited to see how the rest of my first year will go.

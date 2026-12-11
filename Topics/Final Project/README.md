@@ -20,6 +20,7 @@ This bit should attribute any code, assets or other elements used taken from oth
 > - Attack bar & the attack menu assets in the fight menu is from [The Spriters Resources](https://www.spriters-resource.com/pc_computer/undertale/asset/77983/).
 > - Heart (Player) is from [The Spriters Resources](https://www.spriters-resource.com/pc_computer/undertale/asset/77110/).
 > - Battle menu buttons is from [The Spriters Resources](https://www.spriters-resource.com/pc_computer/undertale/asset/76661/).
+> - Undertale Font is from [FontSpace](https://www.fontspace.com/determination-mono-web-font-f23209).
 
 ## License
 
