@@ -185,7 +185,7 @@ let fightbaridle = {
 let obstacles = [];
 
 const minimumObstaclesDelay = 0.5 * 1000;
-const maximumObstaclesDelay = 1 * 1000;
+const maximumObstaclesDelay = 3 * 1000;
 let obstaclesDelay = maximumObstaclesDelay
 
 let spawningObstacles = false;
@@ -227,6 +227,17 @@ let attackTimeLeft = 0;
 // ATTACK PHASE
 let currentAttackphase = 1;
 
+// VICTORY 
+let kalidust = {
+    video: undefined,
+    visible: false,
+    playing: false,
+    finished: false
+};
+
+let victoryDialogue = false;
+let victoryText = "* I'll win next time.";
+let victoryCharacter = 0 
 
 
 async function preload(){
@@ -263,6 +274,11 @@ async function preload(){
     fightbaridle = await loadImage("assets/images/attackbaridle.png");
     fightbarhit = await loadImage("assets/images/attackbarhit.png");
 
+    //KALI DUST
+    kalidust.video = createVideo("assets/images/disappearing_kali.mp4")
+    kalidust.video.hide();
+    kalidust.video.pause();
+
 }
 
 /**
@@ -297,6 +313,14 @@ function draw() {
 
     else if (state === 'Battle'){
         Battle();
+    }
+
+    else if (state === 'KaliDefeated'){
+        KaliDefeated();
+    }
+
+    else if (state === 'GameOver'){
+        GameOver();
     }
 
 }
@@ -417,6 +441,97 @@ function Battle(){
     }
 }
 
+function GameWon(){
+    background(0);
+
+    push();
+    fill(255);
+    textFont(undertaleFont);
+    textSize(70);
+    textAlign(CENTER, CENTER);
+
+    text("I'll win next time!", width/2, height/2);
+    pop();
+}
+
+function GameOver(){
+    background(0);
+
+    push();
+    fill(255);
+    textFont(undertaleFont);
+    textSize(70);
+    textAlign(CENTER, CENTER);
+
+    text("Boooo, refresh to try again!", width/2, height/2);
+    pop();
+}
+
+function checkGameEND(){
+    if (kaliHP <= 0 && state === 'Battle'){
+        state = 'KaliDefeated';
+        
+        kalidust.visible = true;
+        kalidust.playing = true;
+        kalidust.finished = false;
+        kalidust.video.time(0);
+        kalidust.video.play();
+    }
+    else if (health<= 0 && state === 'Battle'){
+        state = 'GameOver';
+    }
+}
+
+function KaliDefeated(){
+    
+    background(0);
+    if (kalidust.playing){
+        image(kalidust.video, 440,243,260,390);
+    }
+    // BATTLE BOX
+    push();
+    strokeWeight(7);
+    stroke('white')
+    fill(0,0,0);
+    rect(rectX,rectY,rectWidth,rectHeight);
+    pop();
+    
+
+    //BUTTONS
+    drawFightButton();
+    drawActButton();
+    drawItemButton();
+    drawMercyButton();
+
+    //GUI
+    drawLV();
+    drawHP();
+    drawHEALTHBAR();
+    drawHPBARNUMBER();
+
+    // NAME
+    drawName();
+
+    push();
+    fill(255,255,255);
+    textFont(undertaleFont);
+    textSize(45);
+
+    text(victoryText.substring(0,victoryCharacter),55,495);
+    pop();
+
+    if (victoryCharacter < victoryText.length){
+        victoryCharacter += typingSpeed;
+    }
+}
+
+function kaliDustEnded(){
+    kalidust.visible = false;
+    kalidust.playing = false;
+    kalidust.finished = true;
+}
+
+
 function addObstacles(){
 
     if (!spawningObstacles){
@@ -441,7 +556,7 @@ function createObstacle(){
             x: 0,
             y: random(2,10)
         },
-        size: random(15,20),
+        size: random(15,55),
         fill:(255,255,255)
     };
     return obstacles;
@@ -635,6 +750,7 @@ function movePlayer(){
 //FIRST KALI FIGHT
 
 function kaliAttack(){
+    
 
     for (let obstacle of obstacles){
         moveObstacle(obstacle);
@@ -642,6 +758,8 @@ function kaliAttack(){
 
         if (checkObstacleCollision(obstacle)){
             health = max(0, health - 4);
+
+            checkGameEND();
 
             obstacle.hit = true
         }
@@ -710,6 +828,7 @@ function checkCircleCollision(){
 
     if (overlap && !circleCollision){
         health = max(0, health-4);
+        checkGameEND();
     }
 
     circleCollision = overlap
@@ -762,6 +881,7 @@ function checkGrowingCircleCollision(){
 
     if (overlap && !growingCircleCollision){
         health = max(0,health-6);
+        checkGameEND();
     }
 
     growingCircleCollision = overlap;
@@ -1178,8 +1298,9 @@ function keyPressed(event) {
 
                 // kali hp
                 kaliHP -= damage;
-
                 kaliHP = max(0,kaliHP);
+
+                checkGameEND();
 
                 //kali animation
                 kalihurtsprite.visible = true;
