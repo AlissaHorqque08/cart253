@@ -10,16 +10,16 @@ An undertale fangame fighting against one of my favourite original characters I'
 
 With three attacks to be randomized, it's a fight to the death between the two of you!
 
-(./assets/images/kalipicture.png)
-
+![KaliImage](./assets/images/kalipicture.png)
 
 ## Attribution
 
 This bit should attribute any code, assets or other elements used taken from other sources. For example:
 
 > - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
+> - Attack bar & the attack menu assets in the fight menu is from [The Spriters Resources](https://www.spriters-resource.com/pc_computer/undertale/asset/77983/).
+> - Heart (Player) is from [The Spriters Resources](https://www.spriters-resource.com/pc_computer/undertale/asset/77110/).
+> - Battle menu buttons is from [The Spriters Resources](https://www.spriters-resource.com/pc_computer/undertale/asset/76661/).
 
 ## License
 
