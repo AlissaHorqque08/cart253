@@ -181,7 +181,7 @@ let fightbaridle = {
     image: undefined
 }
 
-// ATTACK MOVES
+// ATTACK MOVES (1)
 let obstacles = [];
 
 const minimumObstaclesDelay = 0.5 * 1000;
@@ -189,6 +189,34 @@ const maximumObstaclesDelay = 1 * 1000;
 let obstaclesDelay = maximumObstaclesDelay
 
 let spawningObstacles = false;
+
+// ATTACK MOVES (2)
+let circle = {
+    x: 415,
+    y: 520,
+    size: 70,
+
+    velocity: {
+        x: -5,
+        y: -5,
+    },
+};
+
+let circleCollision
+
+// ATTACK MOVES (3)
+
+let growingCircle = {
+    x: 445,
+    y: 520,
+    startSize: 10,
+    size: 10,
+    maxSize: 210,
+
+    shaking: 0
+}
+
+let growingCircleCollision = false;
 
 // ATTACK TIMEr
 
@@ -377,13 +405,13 @@ function Battle(){
         updatePlayerHitbox();
         drawPlayer();
 
-        if (currentAttack === 1){
+        if (currentAttackphase === 1){
             kaliAttack();
         }
-        else if (currentAttack === 2){
+        else if (currentAttackphase === 2){
             kaliAttackTwo();
         }
-        else if (currentAttack === 3){
+        else if (currentAttackphase === 3){
             kaliAttackThree();
         }
     }
@@ -413,7 +441,7 @@ function createObstacle(){
             x: 0,
             y: random(2,10)
         },
-        size: random(10,15),
+        size: random(15,20),
         fill:(255,255,255)
     };
     return obstacles;
@@ -430,12 +458,14 @@ function kaliAnimationEnded(){
 function preKaliAttack(){
     battlePhase = 'Attack';
 
-    currentAttack - floor(random(1,3));
+    currentAttackphase = floor(random(1,4));
 
     attackStartTime = millis();
 
 
-    if (currentAttack === 1){
+    // KALI ATK 1
+
+    if (currentAttackphase === 1){
         obstaclesDelay = maximumObstaclesDelay;
         spawningObstacles = true;
         setTimeout(addObstacles, obstaclesDelay);
@@ -444,6 +474,16 @@ function preKaliAttack(){
         spawningObstacles = false;
     }
 
+    // KALI ATK 2
+    circleCollision = false
+
+    // KALI ATK 3
+    if (currentAttackphase === 3){
+        growingCircle.x = 445;
+        growingCircle.y = 520;
+        growingCircle.size = growingCircle.startSize;
+        growingCircleCollision = false;
+    }
 
     fightoption = false;
     fightoptionhit = false;
@@ -624,11 +664,107 @@ function drawObstacle(obstacle){
 }
 
 function kaliAttackTwo(){
+    circle.x += circle.velocity.x;
+    circle.y += circle.velocity.y;
+
+    // left and right
+    if (circle.x + circle.size / 2 >= ATKrectX + ATKrectWidth){
+        circle.velocity.x *= -1;
+    }
+    else if (circle.x - circle.size / 2 <= ATKrectX){
+        circle.velocity.x *= -1;
+    }
+
+    // top and bottom
+    if (circle.y + circle.size / 2 >= ATKrectY + ATKrectHeight){
+        circle.velocity.y *= -1;
+    }
+    else if (circle.y - circle.size / 2 <= ATKrectY){
+        circle.velocity.y *= -1;
+    }
+
+    // circle
+    push();
+    noStroke();
+    fill(255,255,255)
+
+    ellipse(circle.x, circle.y, circle.size)
+    pop();
+
+    checkCircleCollision();
 
 }
 
+function checkCircleCollision(){
+    let distance = dist(
+        playerHitbox.x,
+        playerHitbox.y,
+        circle.x,
+        circle.y
+    );
+
+    let collisionDistance = 
+        (playerHitbox.size/2) + (circle.size/2);
+
+    let overlap = distance < collisionDistance;
+
+    if (overlap && !circleCollision){
+        health = max(0, health-4);
+    }
+
+    circleCollision = overlap
+}
+
+
 function kaliAttackThree(){
 
+    let progress = (millis() - attackStartTime)/attackDuration;
+
+    progress = constrain(progress,0,1)
+
+    growingCircle.size = map(
+        progress,
+        0,
+        1,
+        growingCircle.startSize,
+        growingCircle.maxSize
+    );
+
+    let shakeAmount = map(progress, 0,1,0,10);
+
+    const growingCircleX = growingCircle.x + random(-shakeAmount, shakeAmount)
+    const growingCircleY = growingCircle.y + random(-shakeAmount, shakeAmount)
+    push();
+    noStroke();
+    fill(255);
+    ellipse(
+        growingCircleX,
+        growingCircleY,
+        growingCircle.size
+    )
+    pop();
+    
+    checkGrowingCircleCollision();
+}
+
+function checkGrowingCircleCollision(){
+    let distance = dist(
+        playerHitbox.x,
+        playerHitbox.y,
+        growingCircle.x,
+        growingCircle.y
+    );
+
+    let collisionDistance =
+        (playerHitbox.size /2) +
+        (growingCircle.size/2);
+    let overlap = distance < collisionDistance;
+
+    if (overlap && !growingCircleCollision){
+        health = max(0,health-6);
+    }
+
+    growingCircleCollision = overlap;
 }
 
 
@@ -739,6 +875,8 @@ function displayFightMenu(){
     let healthbarWidth = 120;
     let healthbarHeight = 25;
 
+    let currentKaliHealthWidth = (kaliHP / kaliMAXHP) * healthbarWidth
+
     push();
     noStroke();
     fill(255,36,0);
@@ -748,7 +886,7 @@ function displayFightMenu(){
     push();
     noStroke();
     fill(57,255,20);
-    rect(healthbarX,healthbarY,healthbarWidth,healthbarHeight)
+    rect(healthbarX,healthbarY,currentKaliHealthWidth,healthbarHeight)
     pop();
 }
 
@@ -1036,7 +1174,7 @@ function keyPressed(event) {
                 fightoptionhit = true;
 
                 //Damange
-                damage = floor(random(100,400));
+                damage = floor(random(800,1200));
 
                 // kali hp
                 kaliHP -= damage;
