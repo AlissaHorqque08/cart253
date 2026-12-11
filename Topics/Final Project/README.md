@@ -1,12 +1,17 @@
-# TITLE OF PROJECT
+# FIGHT AGAINST KALI!
 
-AUTHOR NAME
+Alissa Horqque
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://alissahorqque08.github.io/cart253/Topics/Final%20Project/)
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+An undertale fangame fighting against one of my favourite original characters I've created.
+
+With three attacks to be randomized, it's a fight to the death between the two of you!
+
+(./assets/images/kalipicture.png)
+
 
 ## Attribution
 
