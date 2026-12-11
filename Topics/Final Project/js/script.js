@@ -38,6 +38,12 @@ let player = {
 
 let speed = 6;
 
+let playerHitbox = {
+    x: player.x,
+    y: player.y,
+    size: 12
+};
+
 // PLAYER CHOOSING THE BUTTON
 let playerstate = 'buttons';
 
@@ -181,6 +187,15 @@ const minimumObstaclesDelay = 0.5 * 1000;
 const maximumObstaclesDelay = 1 * 1000;
 let obstaclesDelay = maximumObstaclesDelay
 
+let spawningObstacles = false;
+
+// ATTACK TIMEr
+
+let attackDuration = 8000;
+let attackStartTime = 0;
+let attackTimeLeft = 0;
+
+
 
 async function preload(){
     // HEART
@@ -234,8 +249,6 @@ async function setup() {
     // HEART
     player.image.resize(35,35);
     
-    // obstacles
-    setTimeout(addObstacles,obstaclesDelay)
 
 }
 
@@ -341,6 +354,8 @@ function Battle(){
     }
 
     else if (battlePhase === 'Attack'){
+        updateAttackTimer();
+
         drawBattleBox();
         
         drawFightButton();
@@ -355,6 +370,7 @@ function Battle(){
         drawName();
 
         movePlayer();
+        updatePlayerHitbox();
         drawPlayer();
 
         kaliAttack();
@@ -362,23 +378,30 @@ function Battle(){
 }
 
 function addObstacles(){
-    const obstacles = createObstacle();
 
-    obstacles.push(obstacles);
+    if (!spawningObstacles){
+        return;
+    }
+
+    const obstacle = createObstacle();
+
+    obstacles.push(obstacle);
+
     obstaclesDelay -= random(0,100);
     obstaclesDelay = constrain(obstaclesDelay, minimumObstaclesDelay, maximumObstaclesDelay);
+    
     setTimeout(addObstacles, obstaclesDelay);
 }
 
 function createObstacle(){
     const obstacles = {
-        x: random(200, 450),
+        x: random(240, 590),
         y: 230,
         velocity: {
             x: 0,
             y: random(2,10)
         },
-        size: random(5,15),
+        size: random(10,15),
         fill:(255,255,255)
     };
     return obstacles;
@@ -395,6 +418,11 @@ function kaliAnimationEnded(){
 function preKaliAttack(){
     battlePhase = 'Attack';
 
+    attackStartTime = millis();
+
+    spawningObstacles = true;
+    setTimeout(addObstacles, obstaclesDelay);
+
     fightoption = false;
     fightoptionhit = false;
     fightbar.active = false;
@@ -410,6 +438,23 @@ function preKaliAttack(){
     player.x = 430;
     player.y = 490;
 
+}
+
+function endKaliAttack(){
+    battlePhase = 'Menu';
+    spawningObstacles = false;
+
+    battleMenu = 'Dialogue';
+
+    fightoption = false;
+    actoption = false;
+    itemoption = false;
+    mercyoption = false;
+
+    player.visible = true;
+
+    player.x = buttonPositions[1].x;
+    player.y = buttonPositions[1].y;
 }
 
 function displayBattleMenu(){
@@ -444,6 +489,18 @@ function displayBattleMenu(){
         displayMercyMenu();
     }
 }
+
+//TIME
+
+function updateAttackTimer(){
+    attackTimeLeft = attackDuration - (millis() - attackStartTime);
+
+    if (attackTimeLeft <= 0){
+        endKaliAttack();
+    }
+
+}
+
 // OPTION SCREENS
 function displayFightoption(){
     if (fightoption){
@@ -520,7 +577,15 @@ function kaliAttack(){
     for (let obstacle of obstacles){
         moveObstacle(obstacle);
         drawObstacle(obstacle);
+
+        if (checkObstacleCollision(obstacle)){
+            health -= 4;
+
+            obstacle.hit = true
+        }
     }
+
+    obstacles = obstacles.filter(obstacle => !obstacle.hit && obstacle.y < height);
 }
 
 function moveObstacle(obstacle){
@@ -690,6 +755,27 @@ function drawPlayer(){
     }
 };
 
+
+//Player HITBOX
+function updatePlayerHitbox(){
+    playerHitbox.x = player.x;
+    playerHitbox.y = player.y;
+}
+
+function checkObstacleCollision(obstacle){
+
+    let distance = dist(
+        playerHitbox.x,
+        playerHitbox.y,
+        obstacle.x,
+        obstacle.y
+    );
+
+    let collisionDistance = 
+        (playerHitbox.size/2) + (obstacle.size / 2);
+
+    return distance < collisionDistance;
+}
 
 // Create the battle design
 function drawBattleBox(){
