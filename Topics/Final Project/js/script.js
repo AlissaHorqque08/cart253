@@ -188,8 +188,8 @@ let fightbaridle = {
 // ATTACK MOVES (1)
 let obstacles = [];
 
-const minimumObstaclesDelay = 0.5 * 1000;
-const maximumObstaclesDelay = 1 * 1000;
+const minimumObstaclesDelay = 200;
+const maximumObstaclesDelay = 450;
 let obstaclesDelay = maximumObstaclesDelay
 
 let spawningObstacles = false;
@@ -574,11 +574,11 @@ function addObstacles(){
 // OBSTACLE VARIABLES
 function createObstacle(){
     const obstacles = {
-        x: random(240, 590),
-        y: 230,
+        x: random(ATKrectX + 20, ATKrectX + ATKrectWidth - 20),
+        y: ATKrectY + 10,
         velocity: {
             x: 0,
-            y: random(2,10)
+            y: random(3,7)
         },
         size: random(15,55),
         fill:(255,255,255)
@@ -661,8 +661,10 @@ function endKaliAttack(){
 
     player.visible = true;
 
-    player.x = buttonPositions[1].x;
-    player.y = buttonPositions[1].y;
+    player.x = buttonPositions[0].x;
+    player.y = buttonPositions[0].y;
+
+    selectedButton = 0;
 }
 
 // BATTLE MENU
