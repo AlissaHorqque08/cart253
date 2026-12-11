@@ -1,9 +1,8 @@
 /**
- * Title of Project
- * Author Name
+FIGHT AGAINST KALI!
+*  ALISSA HORQQUE
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * A Fight against my original character with 3 randomized attacks.
  */
 
 "use strict";
@@ -109,8 +108,13 @@ let kalihurtsprite = {
     playing: false
 }
 
+//KALI HEALTH
 let kaliMAXHP = 5000;
 let kaliHP = 5000;
+//KALI MID HEALTH
+let kaliWeak = false;
+let kaliWeakThreshold = 2500;
+let kaliWeakImage;
 
 // TEXT FONT
 let undertaleFont;
@@ -185,7 +189,7 @@ let fightbaridle = {
 let obstacles = [];
 
 const minimumObstaclesDelay = 0.5 * 1000;
-const maximumObstaclesDelay = 3 * 1000;
+const maximumObstaclesDelay = 1 * 1000;
 let obstaclesDelay = maximumObstaclesDelay
 
 let spawningObstacles = false;
@@ -239,7 +243,7 @@ let victoryDialogue = false;
 let victoryText = "* I'll win next time.";
 let victoryCharacter = 0 
 
-
+// PRELOADING IMAGES
 async function preload(){
     // HEART
     player.image = await loadImage("assets/images/utdrheart.png");
@@ -263,6 +267,8 @@ async function preload(){
     
     kali = await loadImage("assets/images/kali.gif");
 
+    kaliWeakImage = await loadImage("assets/images/kaligifweak.gif")
+
     //kali video
     kalihurtsprite.video = await createVideo("assets/images/kalihurtsprite.mov")
     kalihurtsprite.video.hide();
@@ -282,7 +288,8 @@ async function preload(){
 }
 
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * Creating Canvas, Making sure IMAGES remained center, Setting to no cursor
+ * And resizing the player IMAGE
 */
 async function setup() {
     createCanvas(900,800);
@@ -302,29 +309,34 @@ async function setup() {
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Draw SUMMONS the state for each state of Battle
 */
 function draw() {
     //STATE 
 
+    // Name Entering State
     if (state === 'Entry'){
         Entry();
     }
 
+    // Battle MODE
     else if (state === 'Battle'){
         Battle();
     }
 
+    //GAME WON
     else if (state === 'KaliDefeated'){
         KaliDefeated();
     }
 
+    // GAME LOST
     else if (state === 'GameOver'){
         GameOver();
     }
 
 }
 
+// NAME ENTERING SCREEN
 function Entry(){
     background(0,0,0);
 
@@ -409,9 +421,13 @@ function Battle(){
         moveFightbar();
     }
 
+    // KALI's TIME TO FIGHT
     else if (battlePhase === 'Attack'){
+
+        //HOW LONG THE FIGHT GOES ON FOR
         updateAttackTimer();
 
+        //GUI
         drawBattleBox();
         
         drawFightButton();
@@ -425,10 +441,12 @@ function Battle(){
         drawHPBARNUMBER();
         drawName();
 
+        //PLAYER
         movePlayer();
         updatePlayerHitbox();
         drawPlayer();
 
+        //KALI's ATTACKS
         if (currentAttackphase === 1){
             kaliAttack();
         }
@@ -441,6 +459,7 @@ function Battle(){
     }
 }
 
+// U WIN SCREEN
 function GameWon(){
     background(0);
 
@@ -454,6 +473,7 @@ function GameWon(){
     pop();
 }
 
+// U LOST SCREEN
 function GameOver(){
     background(0);
 
@@ -467,6 +487,7 @@ function GameOver(){
     pop();
 }
 
+// CHECKING HEALTH & THEN PROCEED TO U WIN OR GO TO U LOST SCREEN
 function checkGameEND(){
     if (kaliHP <= 0 && state === 'Battle'){
         state = 'KaliDefeated';
@@ -482,6 +503,7 @@ function checkGameEND(){
     }
 }
 
+// U WIN! STATE
 function KaliDefeated(){
     
     background(0);
@@ -525,13 +547,14 @@ function KaliDefeated(){
     }
 }
 
+// KALI DUSTED OUT VIDEO
 function kaliDustEnded(){
     kalidust.visible = false;
     kalidust.playing = false;
     kalidust.finished = true;
 }
 
-
+// KALI FIRST ATK OBSTACLES
 function addObstacles(){
 
     if (!spawningObstacles){
@@ -548,6 +571,7 @@ function addObstacles(){
     setTimeout(addObstacles, obstaclesDelay);
 }
 
+// OBSTACLE VARIABLES
 function createObstacle(){
     const obstacles = {
         x: random(240, 590),
@@ -562,6 +586,7 @@ function createObstacle(){
     return obstacles;
 }
 
+// KALI HURT ANIMATION VIA BATTLE BAR
 function kaliAnimationEnded(){
     kalihurtsprite.visible = false;
     kalihurtsprite.playing = false;
@@ -569,12 +594,15 @@ function kaliAnimationEnded(){
     preKaliAttack();
 }
 
-
+// KALI ATTACK BATTLE BOX & RANDOMIZING ATTACKS
 function preKaliAttack(){
+    // STATE
     battlePhase = 'Attack';
 
+    // RANDOMIZING
     currentAttackphase = floor(random(1,4));
 
+    // ATK TIME
     attackStartTime = millis();
 
 
@@ -600,6 +628,7 @@ function preKaliAttack(){
         growingCircleCollision = false;
     }
 
+    // BATTLE OPTIONS HIDE
     fightoption = false;
     fightoptionhit = false;
     fightbar.active = false;
@@ -611,12 +640,14 @@ function preKaliAttack(){
     mercydialogue = false;
     actdialogue = false;
 
+    // PLAYER TRANSPORT
     player.visible = true;
     player.x = 430;
     player.y = 490;
 
 }
 
+// END KALI ATK AND THEN MOVE BACK TO MENU STATE
 function endKaliAttack(){
     battlePhase = 'Menu';
     spawningObstacles = false;
@@ -634,6 +665,7 @@ function endKaliAttack(){
     player.y = buttonPositions[1].y;
 }
 
+// BATTLE MENU
 function displayBattleMenu(){
 
     if (fightoption){
@@ -649,7 +681,7 @@ function displayBattleMenu(){
         return;
     }
 
-
+    // IF MENU BUTTONS WERE PRESSED
     if (battleMenu === 'Dialogue'){
         displayMidDialog();
     }
@@ -707,6 +739,7 @@ function displayFightoption(){
     }
 }
 
+// ANIMATION FIGHT BAR FOR ATTACK MNEU
 function moveFightbar(){
     if (!fightbar.visible || fightoptionhit){
         return;
@@ -768,11 +801,13 @@ function kaliAttack(){
     obstacles = obstacles.filter(obstacle => !obstacle.hit && obstacle.y < height);
 }
 
+// OBSTACLES TO MOVE
 function moveObstacle(obstacle){
     obstacle.x += obstacle.velocity.x;
     obstacle.y += obstacle.velocity.y;
 }
 
+// DRAWING OBSTACLES
 function drawObstacle(obstacle){
     push();
     noStroke();
@@ -781,6 +816,7 @@ function drawObstacle(obstacle){
     pop();
 }
 
+// KALI ATTACK TWO
 function kaliAttackTwo(){
     circle.x += circle.velocity.x;
     circle.y += circle.velocity.y;
@@ -813,6 +849,7 @@ function kaliAttackTwo(){
 
 }
 
+//CHECK OVERLAP ATK 2
 function checkCircleCollision(){
     let distance = dist(
         playerHitbox.x,
@@ -834,7 +871,7 @@ function checkCircleCollision(){
     circleCollision = overlap
 }
 
-
+//KALI ATK 3
 function kaliAttackThree(){
 
     let progress = (millis() - attackStartTime)/attackDuration;
@@ -866,6 +903,7 @@ function kaliAttackThree(){
     checkGrowingCircleCollision();
 }
 
+//CHECK OVERLAP ATK 3
 function checkGrowingCircleCollision(){
     let distance = dist(
         playerHitbox.x,
@@ -887,7 +925,7 @@ function checkGrowingCircleCollision(){
     growingCircleCollision = overlap;
 }
 
-
+// ACT MENU
 function displayActoption(){
     if (actoption){
         push();
@@ -909,6 +947,7 @@ function displayActoption(){
     }
 }
 
+// MERCY MENU
 function displayMercyoption(){    
 
     if (mercyoption){
@@ -963,7 +1002,7 @@ function displayMercyoption(){
     }
 }
 
-
+// DIALOGUE MENU
 function displayMidDialog(){
     let currentStringMidDialog = menu_speech[menuIndex]
 
@@ -1010,6 +1049,7 @@ function displayFightMenu(){
     pop();
 }
 
+// ACT MENU
 function displayActMenu(){
     push();
     fill(255,255,255);
@@ -1019,6 +1059,7 @@ function displayActMenu(){
     pop();
 }
 
+// ITEM MENU
 function displayItemMenu(){
     push();
     fill(255,255,255);
@@ -1027,7 +1068,7 @@ function displayItemMenu(){
     text(options, 125, 495)
     pop();
 }
-
+// MERCY MENU
 function displayMercyMenu(){
     push();
     fill(255,255,255);
@@ -1050,7 +1091,7 @@ function updatePlayerHitbox(){
     playerHitbox.x = player.x;
     playerHitbox.y = player.y;
 }
-
+// CHECK ATK 1
 function checkObstacleCollision(obstacle){
 
     let distance = dist(
@@ -1086,13 +1127,25 @@ function drawBattleBox(){
     }
 }
 
-
+// UPDATING KALI SPRITE IF MID HEALTH
+function updateKaliState(){
+    if(kaliHP <= kaliWeakThreshold){
+        kaliWeak = true;
+    }
+    else {
+        kaliWeak = false;
+    }
+}
 
 // KALI
 function drawKali(){
 
+    
     if (kalihurtsprite.visible){
         image(kalihurtsprite.video, 440,243,260,390);
+    }
+    else if (kaliWeak){
+        image(kaliWeakImage,440,243,260,390);
     }
 
     else if (battlePhase === 'Menu'){
@@ -1273,6 +1326,7 @@ function keyPressed(event) {
             }
         }
 
+        // ACT DIALOGUE
         if (actoption){
             if (actdialogue && event.key === ENTER){
                 preKaliAttack();
@@ -1281,11 +1335,13 @@ function keyPressed(event) {
                 actdialogue = true
             }
         }
-
+        
+        //KALI HURT ANIMATION VIDEO 
         if (kalihurtsprite.playing){
             return false;
         }
 
+        // FIGHT MENU
         if (fightoption){
 
             if (fightoption && event.key === ENTER && !fightoptionhit){
@@ -1300,6 +1356,7 @@ function keyPressed(event) {
                 kaliHP -= damage;
                 kaliHP = max(0,kaliHP);
 
+                updateKaliState();
                 checkGameEND();
 
                 //kali animation
@@ -1316,6 +1373,7 @@ function keyPressed(event) {
             }
         }
 
+    // PRESSING ON MENU BUTTONS 
     if (event.key === ENTER){
 
         if (battleMenu === 'Dialogue'){
@@ -1368,6 +1426,7 @@ function keyPressed(event) {
         }
     }
 
+    // MOVING PLAYER AROUND BUTTONS
     else if (battleMenu === 'Dialogue'){
         if (event.key === RIGHT_ARROW){
             selectedButton++;
@@ -1386,6 +1445,7 @@ function keyPressed(event) {
         player.y = buttonPositions[selectedButton].y;
         }
         
+        // TRANSPORTING BACK TO MENU
         if (event.key === ESCAPE){
             battleMenu = 'Dialogue';
 
